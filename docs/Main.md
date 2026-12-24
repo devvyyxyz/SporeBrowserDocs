@@ -1,3 +1,18 @@
+---
+layout: home
+hero:
+  name: devvyyxyz Spore Mods
+  text: Spore: Galactic Adventures mod collection
+  tagline: Parts, gameplay tweaks, and settings for Spore.
+  actions:
+    - theme: brand
+      text: Get Started
+      link: /Installation
+    - theme: alt
+      text: Browse Mods
+      link: /Mods
+---
+
 # devvyyxyz Spore Mods
 
 A collection of mods for Spore: Galactic Adventures, with settings you can change from the pause menu.
