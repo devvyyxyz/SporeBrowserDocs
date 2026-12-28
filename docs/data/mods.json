@@ -1,0 +1,4 @@
+[
+  { "id": "SporeSettings", "name": "SporeSettings", "category": "Utility", "path": "/Mods/Utility/SporeSettings", "package": "SporeSettings.package", "requires": ["ModAPI loader"] },
+  { "id": "InfiniteScale", "name": "Infinite Scale", "category": "Editor", "path": "/Mods/Editor/InfiniteScale", "package": "InfScale.package", "requires": ["ModAPI loader", "UPE"] }
+]
