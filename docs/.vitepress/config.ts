@@ -67,6 +67,7 @@ export default defineConfig({
   base: process.env.DOCS_BASE || (process.env.VERCEL ? '/' : '/SporeBrowserDocs/'),
   cleanUrls: true,
   lastUpdated: true,
+  head: [['link', { rel: 'icon', href: '/assets/icons/favicon.ico' }]],
   transformPageData(pageData) {
     if (!pageData.title) {
       const m = pageData.content?.match(/^#\s+(.+)$/m)
@@ -86,6 +87,10 @@ export default defineConfig({
     }
   },
   themeConfig: {
+    logo: {
+      src: '/assets/images/galaxy-neutral.png',
+      alt: 'Mycelium Docs'
+    },
     search: { provider: 'local' },
     nav,
     sidebar,
