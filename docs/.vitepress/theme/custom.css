@@ -63,31 +63,167 @@ body {
 }
 
 .sidebar-icon.icon-github {
-  -webkit-mask-image: url("/assets/icons/svg/SocialMedia/github.svg");
-  mask-image: url("/assets/icons/svg/SocialMedia/github.svg");
+  -webkit-mask-image: url("/assets/icons/svg/social-media/github.svg");
+  mask-image: url("/assets/icons/svg/social-media/github.svg");
 }
 
 .sidebar-icon.icon-heart {
-  -webkit-mask-image: url("/assets/icons/svg/Interface/heart.svg");
-  mask-image: url("/assets/icons/svg/Interface/heart.svg");
+  -webkit-mask-image: url("/assets/icons/svg/interface/heart.svg");
+  mask-image: url("/assets/icons/svg/interface/heart.svg");
 }
 
 .sidebar-icon.icon-file-text {
-  -webkit-mask-image: url("/assets/icons/svg/Files/file-text.svg");
-  mask-image: url("/assets/icons/svg/Files/file-text.svg");
+  -webkit-mask-image: url("/assets/icons/svg/files/file-text.svg");
+  mask-image: url("/assets/icons/svg/files/file-text.svg");
 }
 
 .sidebar-icon.icon-shield-check {
-  -webkit-mask-image: url("/assets/icons/svg/Interface/shield-check.svg");
-  mask-image: url("/assets/icons/svg/Interface/shield-check.svg");
+  -webkit-mask-image: url("/assets/icons/svg/interface/shield-check.svg");
+  mask-image: url("/assets/icons/svg/interface/shield-check.svg");
 }
 
 .sidebar-icon.icon-life-buoy {
-  -webkit-mask-image: url("/assets/icons/svg/Interface/life-buoy.svg");
-  mask-image: url("/assets/icons/svg/Interface/life-buoy.svg");
+  -webkit-mask-image: url("/assets/icons/svg/interface/life-buoy.svg");
+  mask-image: url("/assets/icons/svg/interface/life-buoy.svg");
 }
 
 .sidebar-icon.icon-accessibility {
-  -webkit-mask-image: url("/assets/icons/svg/Interface/accessibility.svg");
-  mask-image: url("/assets/icons/svg/Interface/accessibility.svg");
+  -webkit-mask-image: url("/assets/icons/svg/interface/accessibility.svg");
+  mask-image: url("/assets/icons/svg/interface/accessibility.svg");
+}
+
+.sidebar-icon.icon-home {
+  -webkit-mask-image: url("/assets/icons/svg/interface/home.svg");
+  mask-image: url("/assets/icons/svg/interface/home.svg");
+}
+
+.sidebar-icon.icon-information {
+  -webkit-mask-image: url("/assets/icons/svg/interface/information.svg");
+  mask-image: url("/assets/icons/svg/interface/information.svg");
+}
+
+.sidebar-icon.icon-installation {
+  -webkit-mask-image: url("/assets/icons/svg/guides/installation.svg");
+  mask-image: url("/assets/icons/svg/guides/installation.svg");
+}
+
+.sidebar-icon.icon-requirements {
+  -webkit-mask-image: url("/assets/icons/svg/guides/requirements.svg");
+  mask-image: url("/assets/icons/svg/guides/requirements.svg");
+}
+
+.sidebar-icon.icon-user-guide {
+  -webkit-mask-image: url("/assets/icons/svg/guides/user-guide.svg");
+  mask-image: url("/assets/icons/svg/guides/user-guide.svg");
+}
+
+.sidebar-icon.icon-faq {
+  -webkit-mask-image: url("/assets/icons/svg/reference/faq.svg");
+  mask-image: url("/assets/icons/svg/reference/faq.svg");
+}
+
+.sidebar-icon.icon-troubleshooting {
+  -webkit-mask-image: url("/assets/icons/svg/reference/troubleshooting.svg");
+  mask-image: url("/assets/icons/svg/reference/troubleshooting.svg");
+}
+
+.sidebar-icon.icon-changelog {
+  -webkit-mask-image: url("/assets/icons/svg/reference/changelog.svg");
+  mask-image: url("/assets/icons/svg/reference/changelog.svg");
+}
+
+.sidebar-icon.icon-mods {
+  -webkit-mask-image: url("/assets/icons/svg/mods/mods.svg");
+  mask-image: url("/assets/icons/svg/mods/mods.svg");
+}
+
+.sidebar-icon.icon-editor {
+  -webkit-mask-image: url("/assets/icons/svg/mods/editor.svg");
+  mask-image: url("/assets/icons/svg/mods/editor.svg");
+}
+
+.sidebar-icon.icon-gameplay {
+  -webkit-mask-image: url("/assets/icons/svg/mods/gameplay.svg");
+  mask-image: url("/assets/icons/svg/mods/gameplay.svg");
+}
+
+.sidebar-icon.icon-parts {
+  -webkit-mask-image: url("/assets/icons/svg/mods/parts.svg");
+  mask-image: url("/assets/icons/svg/mods/parts.svg");
+}
+
+.sidebar-icon.icon-qol {
+  -webkit-mask-image: url("/assets/icons/svg/mods/qol.svg");
+  mask-image: url("/assets/icons/svg/mods/qol.svg");
+}
+
+.sidebar-icon.icon-utility {
+  -webkit-mask-image: url("/assets/icons/svg/mods/utility.svg");
+  mask-image: url("/assets/icons/svg/mods/utility.svg");
+}
+
+.sidebar-icon.icon-visual {
+  -webkit-mask-image: url("/assets/icons/svg/mods/visual.svg");
+  mask-image: url("/assets/icons/svg/mods/visual.svg");
+}
+
+.sidebar-icon.icon-file-zip {
+  -webkit-mask-image: url("/assets/icons/svg/files/file-zip.svg");
+  mask-image: url("/assets/icons/svg/files/file-zip.svg");
+}
+
+.sidebar-icon.icon-file-image {
+  -webkit-mask-image: url("/assets/icons/svg/files/file-image.svg");
+  mask-image: url("/assets/icons/svg/files/file-image.svg");
+}
+
+.VPNavBarMenuLink .sidebar-icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  vertical-align: -3px;
+}
+
+h1 .sidebar-icon {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.35em;
+  vertical-align: 0.12em;
+  -webkit-mask-size: 1em 1em;
+  mask-size: 1em 1em;
+}
+
+.category-listing {
+  margin: 1.5rem 0 2rem;
+}
+
+.category-listing h2 {
+  font-size: 1.1rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.category-listing > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.category-listing li a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  text-decoration: none;
+}
+
+.category-listing .sidebar-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 0;
+  flex: none;
+}
+
+.category-listing-count {
+  opacity: 0.6;
+  font-size: 0.9em;
 }

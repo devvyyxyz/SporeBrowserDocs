@@ -1,12 +1,12 @@
 ---
 layout: home
-category: Home
 order: 0
 route: /
 text: Home
 tags:
   - home
 nav: true
+icon: interface/home
 hero:
   name: Mycelium Docs
   text: "Spore: Galactic Adventures mod collection"
@@ -14,10 +14,10 @@ hero:
   actions:
     - theme: brand
       text: Get Started
-      link: /Installation
+      link: /getting-started/installation/
     - theme: alt
       text: Browse Mods
-      link: /Mods
+      link: /mods/
 ---
 
 # Mycelium Docs
