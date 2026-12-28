@@ -2,7 +2,7 @@
 layout: home
 hero:
   name: devvyyxyz Spore Mods
-  text: Spore: Galactic Adventures mod collection
+  text: "Spore: Galactic Adventures mod collection"
   tagline: Parts, gameplay tweaks, and settings for Spore.
   actions:
     - theme: brand

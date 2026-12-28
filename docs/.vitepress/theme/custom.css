@@ -1,10 +1,37 @@
 :root {
-  --vp-c-brand-1: #7c3aed;
-  --vp-c-brand-2: #6d28d9;
-  --vp-c-brand-3: #5b21b6;
+  --vp-c-brand-1: #6b8e23;
+  --vp-c-brand-2: #556b2f;
+  --vp-c-brand-3: #3d4f22;
   --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: -webkit-linear-gradient(120deg, #7c3aed, #22d3ee);
+  --vp-home-hero-name-background: -webkit-linear-gradient(120deg, #6b8e23, #ff8c00);
+  --vp-font-family-base: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --vp-code-font-family: 'JetBrains Mono', ui-monospace, monospace;
 }
+
 .dark {
-  --vp-c-brand-1: #a78bfa;
+  --vp-c-brand-1: #9acd32;
+  --vp-c-brand-2: #6b8e23;
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.vp-doc th, .vp-doc td {
+  border: 1px solid var(--vp-c-divider);
+  padding: 8px 12px;
+}
+
+.vp-doc th {
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-doc code {
+  border-radius: 6px;
+}
+
+.VPNavBarTitle .title {
+  font-weight: 700;
 }

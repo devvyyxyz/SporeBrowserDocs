@@ -49,4 +49,4 @@ This guide covers installing the devvyyxyz Spore mod collection on Windows and o
 
 ## Troubleshooting
 
-See [Troubleshooting](Troubleshooting.md). For missing tabs/thumbnails, first confirm UPE's Palette Icons feature is enabled.
+See [Troubleshooting](/Troubleshooting). For missing tabs/thumbnails, first confirm UPE's Palette Icons feature is enabled.

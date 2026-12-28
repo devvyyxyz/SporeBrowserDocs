@@ -20,7 +20,7 @@ All mods are distributed through the project's Releases page:
 
 ## Installing downloaded packages
 
-See [Installation](Installation.md).
+See [Installation](/Installation/Installation).
 
 ## Notes
 

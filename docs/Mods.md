@@ -4,24 +4,24 @@ Index of every mod in the collection. Each page lists what it does, requirements
 
 ## Utility
 
-- [SporeSettings](SporeSettings.md) — pause-menu settings hub other mods plug into.
+- [SporeSettings](/Mods/Utility/SporeSettings) — pause-menu settings hub other mods plug into.
 
 ## Editor
 
-- [Infinite Scale](InfiniteScale.md) — scale parts far past normal limits.
+- [Infinite Scale](/Mods/Editor/InfiniteScale) — scale parts far past normal limits.
 
 ## Parts
 
-- [Parts: Grox](Parts-Grox.md)
-- [Parts: Cells](Parts-Cells.md)
-- [Parts: Tribal](Parts-Tribal.md)
+- [Parts: Grox](/Mods/Parts/Parts-Grox)
+- [Parts: Cells](/Mods/Parts/Parts-Cells)
+- [Parts: Tribal](/Mods/Parts/Parts-Tribal)
 
 ## Gameplay
 
-- [Cell Stage+](CellStagePlus.md)
-- [Creature Stage+](CreatureStagePlus.md)
-- [Tribal Stage+](TribalStagePlus.md)
+- [Cell Stage+](/Mods/Gameplay/CellStagePlus)
+- [Creature Stage+](/Mods/Gameplay/CreatureStagePlus)
+- [Tribal Stage+](/Mods/Gameplay/TribalStagePlus)
 
 ## Misc
 
-- [HD Textures](HdTextures.md)
+- [HD Textures](/Mods/Visual/HdTextures)
