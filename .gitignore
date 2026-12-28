@@ -1,6 +1,9 @@
 node_modules/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
+docs/.vitepress/.temp/
 .DS_Store
 *.log
-EOF
+.env
+.env.*
+!.env.example
