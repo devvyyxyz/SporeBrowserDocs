@@ -1,9 +1,9 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  title: 'devvyyxyz Spore Mods',
+  title: 'Mycelium Docs',
   description: 'Documentation for the Spore mod collection',
-  base: '/SporeBrowserDocs/',
+  base: process.env.DOCS_BASE || (process.env.VERCEL ? '/' : '/SporeBrowserDocs/'),
   cleanUrls: true,
   lastUpdated: true,
   themeConfig: {
