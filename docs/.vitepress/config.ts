@@ -17,23 +17,36 @@ function mdFiles(dir: string) {
     .map(e => e.name)
 }
 
-function buildItems(dir: string, base: string): any[] {
-  const entries = fs.readdirSync(dir, { withFileTypes: true })
+function modItem(file: string, folder: string): { text: string; link: string } | null {
+  const name = file.replace(/\.md$/, '')
+  const link = `/${folder}/${name.toLowerCase().replace(/ /g, '-')}`
+  return { text: titleCase(file), link }
+}
+
+// Explicit page metadata so nav/sidebar ordering is controlled, not random.
+function buildModsItems(): any[] {
+  const categories = [
+    { dir: 'Mods/Editor', base: '/mods/editor', label: 'Editor' },
+    { dir: 'Mods/Gameplay', base: '/mods/gameplay', label: 'Gameplay' },
+    { dir: 'Mods/Parts', base: '/mods/parts', label: 'Parts' },
+    { dir: 'Mods/QoL', base: '/mods/qol', label: 'Quality of Life' },
+    { dir: 'Mods/Utility', base: '/mods/utility', label: 'Utility' },
+    { dir: 'Mods/Visual', base: '/mods/visual', label: 'Visual' }
+  ]
   const items: any[] = []
-  for (const e of entries) {
-    if (e.isFile() && e.name.endsWith('.md')) {
-      const name = e.name.replace(/\.md$/, '')
-      const link = name.toLowerCase() === 'index' ? `${base}/` : `${base}/${name}`
-      items.push({ text: titleCase(e.name), link })
-    } else if (e.isDirectory()) {
-      const sub = buildItems(path.join(dir, e.name), `${base}/${e.name}`)
-      if (sub.length) items.push({ text: titleCase(e.name), items: sub, collapsed: true })
+  for (const cat of categories) {
+    const fullDir = path.join(docsRoot, cat.dir)
+    if (!fs.existsSync(fullDir)) continue
+    const files = mdFiles(fullDir).sort((a, b) => a.localeCompare(b))
+    const modItems = files.map(f => modItem(f, cat.base.slice(1))).filter(Boolean)
+    if (modItems.length) {
+      items.push({ text: cat.label, items: modItems, collapsed: true })
     }
   }
   return items
 }
 
-// Nav from specific pages
+// Nav
 const nav: any[] = [
   { text: 'Home', link: '/' },
   { text: 'Installation', link: '/installation/' },
@@ -42,29 +55,41 @@ const nav: any[] = [
   { text: 'Changelog', link: '/changelog/' }
 ]
 
-// Sidebar grouped by top-level folder; root files as one group
-const sidebar: any[] = []
-const rootFiles = mdFiles(docsRoot).filter(n => n.toLowerCase() !== 'index.md')
-if (rootFiles.length) {
-  sidebar.push({
-    text: 'Pages',
-    items: rootFiles.map(n => {
-      const name = n.replace(/\.md$/, '')
-      return { text: titleCase(n), link: `/${name}` }
-    })
-  })
-}
-for (const e of fs.readdirSync(docsRoot, { withFileTypes: true })) {
-  if (e.isDirectory()) {
-    const items = buildItems(path.join(docsRoot, e.name), `/${e.name}`)
-    if (items.length) sidebar.push({ text: titleCase(e.name), items })
+// Sidebar built from explicit metadata, grouped and ordered.
+// Sidebar built from explicit metadata, grouped and ordered.
+const sidebarGroups = [
+  {
+    text: 'Getting Started',
+    items: [
+      { text: 'Home', link: '/' },
+      { text: 'Installation', link: '/installation/' },
+      { text: 'Requirements', link: '/requirements/' },
+      { text: 'User Guide', link: '/user-guide/' }
+    ]
+  },
+  {
+    text: 'Reference',
+    items: [
+      { text: 'FAQ', link: '/faq/' },
+      { text: 'Troubleshooting', link: '/troubleshooting/' },
+      { text: 'Downloads', link: '/downloads/' },
+      { text: 'Changelog', link: '/changelog/' },
+      { text: 'Gallery', link: '/gallery/' }
+    ]
+  },
+  {
+    text: 'Mods',
+    items: [
+      { text: 'Mods', link: '/mods/' },
+      ...buildModsItems()
+    ]
   }
-}
+]
 
 export default defineConfig({
   title: 'Mycelium Docs',
   description: 'Documentation for the Spore mod collection',
-  base: process.env.DOCS_BASE || (process.env.VERCEL ? '/' : '/SporeBrowserDocs/'),
+  base: process.env.DOCS_BASE || '/',
   cleanUrls: true,
   lastUpdated: true,
   head: [['link', { rel: 'icon', href: '/assets/icons/favicon.ico' }]],
@@ -93,7 +118,7 @@ export default defineConfig({
     },
     search: { provider: 'local' },
     nav,
-    sidebar,
+    sidebar: sidebarGroups,
     footer: {
       message: 'Fan-made project. Not affiliated with or endorsed by EA or Maxis.',
       copyright: 'Copyright © devvyyxyz'
