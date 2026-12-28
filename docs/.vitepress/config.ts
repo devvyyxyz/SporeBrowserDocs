@@ -103,14 +103,10 @@ function collectPages(): PageMeta[] {
 
 const pages = collectPages()
 
-// Top nav: pages flagged nav:true, excluding the Mods index (handled in sidebar).
+// Top nav: pages flagged nav: true in frontmatter, ordered by order field.
 const nav = pages
-  .filter(p => p.nav && p.category !== 'Mods')
-  .sort((a, b) => {
-    if (a.text === 'Home') return -1
-    if (b.text === 'Home') return 1
-    return a.order - b.order || a.text.localeCompare(b.text)
-  })
+  .filter(p => p.nav)
+  .sort((a, b) => a.order - b.order || a.text.localeCompare(b.text))
   .map(p => ({ text: p.text, link: p.link }))
 
 // Sidebar: group by category; Mods category further split by subcategory.
@@ -128,6 +124,7 @@ function buildSidebar(): any[] {
 
   const sidebar: any[] = []
   for (const cat of orderedCats) {
+    if (cat === 'Home') continue
     const catPages = byCategory[cat].sort((a, b) => a.order - b.order || a.text.localeCompare(b.text))
     if (cat === 'Mods') {
       const bySub: Record<string, PageMeta[]> = {}
