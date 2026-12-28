@@ -1,0 +1,1 @@
+Add toggleable grid snapping, angle locks, and mirror offsets for symmetrical building.

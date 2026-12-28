@@ -1,0 +1,1 @@
+Replace the single undo button with a clickable list of your last 50 edits.

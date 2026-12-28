@@ -1,0 +1,1 @@
+Flag modded parts in the editor so you know if a creation can upload cleanly to the Sporepedia.
