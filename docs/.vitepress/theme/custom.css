@@ -35,3 +35,14 @@
 .VPNavBarTitle .title {
   font-weight: 700;
 }
+
+body {
+  background-image: url("/assets/backgrounds/glyphic-bg-dark copy.png");
+  background-repeat: repeat;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.VPApp, .VPContent, .VPDoc {
+  background-color: transparent !important;
+}
