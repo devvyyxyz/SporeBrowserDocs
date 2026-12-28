@@ -1,4 +1,12 @@
-**The Spore you remember, just cleaner.** A lighting and rendering mod for Spore: Galactic Adventures.
+---
+category: Mods
+subcategory: Visual
+order: 1
+tags:
+  - visual
+nav: false
+---
+**The Spore you remember, just cleaner.**  A lighting and rendering mod for Spore: Galactic Adventures.
 
 > **Status:** Beta, not released yet. It mostly works, but expect crashes, shadow glitches and frame rate drops. Back up your saves first.
 

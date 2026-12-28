@@ -1,3 +1,12 @@
+---
+category: Mods
+subcategory: Parts
+order: 1
+tags:
+  - parts
+  - grox
+nav: false
+---
 # Parts: Grox
 
 Adds Grox parts to the Creature Creator as a separate **Grox** pack tab inside the existing Details, Feet, Graspers, and Eyes & Senses categories. Does not add a new main editor category.

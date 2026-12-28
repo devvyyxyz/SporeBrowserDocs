@@ -1,3 +1,12 @@
+---
+category: Mods
+subcategory: Gameplay
+order: 0
+tags:
+  - gameplay
+  - cell
+nav: false
+---
 # Cell Stage+
 
 Makes all 40 cell parts usable in Cell Stage.

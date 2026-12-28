@@ -1,3 +1,10 @@
+---
+category: Reference
+order: 0
+tags:
+  - faq
+nav: true
+---
 # FAQ
 
 **Is base Spore enough?** No, Galactic Adventures is required.

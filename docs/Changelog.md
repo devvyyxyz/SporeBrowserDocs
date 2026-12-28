@@ -1,3 +1,10 @@
+---
+category: Reference
+order: 3
+tags:
+  - changelog
+nav: true
+---
 # Changelog
 
 ## Unreleased

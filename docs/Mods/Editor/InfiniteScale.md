@@ -1,3 +1,12 @@
+---
+category: Mods
+subcategory: Editor
+order: 2
+tags:
+  - editor
+  - scale
+nav: false
+---
 # Infinite Scale
 
 Greatly expands the creature editor's part scaling range. Parts can shrink to zero and grow to the largest finite single-precision floating-point value the game supports (effectively unbounded for normal editing, but not literal infinity).

@@ -1,3 +1,12 @@
+---
+category: Mods
+subcategory: Parts
+order: 0
+tags:
+  - parts
+  - cells
+nav: false
+---
 # Parts: Cells
 
 Adds the 12 cell-derived parts used by the game's Cell-to-Creature palette to the Creature Editor in a separate **Cells** pack tab. Parts appear in the existing Mouths, Feet, Weapons, and Eyes & Senses categories (three per category).

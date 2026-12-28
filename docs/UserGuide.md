@@ -1,3 +1,10 @@
+---
+category: Getting Started
+order: 3
+tags:
+  - guide
+nav: false
+---
 # User Guide
 
 ## Getting started

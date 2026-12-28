@@ -1,3 +1,11 @@
+---
+category: Mods
+subcategory: Visual
+order: 0
+tags:
+  - visual
+nav: false
+---
 # HD Textures
 
 Raises base textures to 1024x.

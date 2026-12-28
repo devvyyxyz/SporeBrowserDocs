@@ -1,3 +1,11 @@
+---
+category: Getting Started
+order: 1
+tags:
+  - install
+  - setup
+nav: true
+---
 # Installation
 
 This guide covers installing the devvyyxyz Spore mod collection on Windows and on Linux through Proton.

@@ -1,3 +1,10 @@
+---
+category: Getting Started
+order: 2
+tags:
+  - requirements
+nav: false
+---
 # Requirements
 
 ## Game

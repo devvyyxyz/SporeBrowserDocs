@@ -1,3 +1,12 @@
+---
+category: Mods
+subcategory: Parts
+order: 2
+tags:
+  - parts
+  - tribal
+nav: false
+---
 # Parts: Tribal
 
 Adds the 46 Tribal-stage accessories exposed by the game's Tribal Accessories palette to the Creature Editor's Details category in a separate **Tribal** pack tab. All accessories appear together on one page.

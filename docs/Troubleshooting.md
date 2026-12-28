@@ -1,3 +1,10 @@
+---
+category: Reference
+order: 1
+tags:
+  - troubleshoot
+nav: false
+---
 # Troubleshooting
 
 ## Missing pack tabs / thumbnails

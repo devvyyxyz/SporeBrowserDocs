@@ -1,3 +1,10 @@
+---
+category: Reference
+order: 4
+tags:
+  - gallery
+nav: false
+---
 # Screenshots
 
 Place images in `docs/public/assets/images/` and reference them in markdown:

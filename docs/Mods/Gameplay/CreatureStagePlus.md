@@ -1,3 +1,12 @@
+---
+category: Mods
+subcategory: Gameplay
+order: 1
+tags:
+  - gameplay
+  - creature
+nav: false
+---
 # Creature Stage+
 
 Gameplay tweaks for Creature Stage (planned/in progress). See Main.md for scope.

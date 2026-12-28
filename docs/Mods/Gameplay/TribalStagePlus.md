@@ -1,3 +1,12 @@
+---
+category: Mods
+subcategory: Gameplay
+order: 2
+tags:
+  - gameplay
+  - tribal
+nav: false
+---
 # Tribal Stage+
 
 Gameplay tweaks for Tribal Stage (planned/in progress). See Main.md for scope.

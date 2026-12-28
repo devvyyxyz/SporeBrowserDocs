@@ -1,5 +1,10 @@
 ---
 layout: home
+category: Home
+order: 0
+tags:
+  - home
+nav: true
 hero:
   name: Mycelium Docs
   text: "Spore: Galactic Adventures mod collection"

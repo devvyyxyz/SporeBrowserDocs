@@ -1,3 +1,10 @@
+---
+category: Mods
+order: 0
+tags:
+  - mods
+nav: false
+---
 # Mods
 
 Index of every mod in the collection. Each page lists what it does, requirements, download link, and test steps.

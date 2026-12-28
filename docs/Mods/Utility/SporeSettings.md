@@ -1,3 +1,12 @@
+---
+category: Mods
+subcategory: Utility
+order: 0
+tags:
+  - utility
+  - settings
+nav: false
+---
 # SporeSettings
 
 Pause-menu settings that other mods can plug into. Acts as the shared settings hub for the collection.

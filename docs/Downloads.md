@@ -1,3 +1,10 @@
+---
+category: Reference
+order: 2
+tags:
+  - download
+nav: true
+---
 # Downloads
 
 All mods are distributed through the project's Releases page:
