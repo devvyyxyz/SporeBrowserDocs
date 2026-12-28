@@ -11,5 +11,8 @@
   },
   "devDependencies": {
     "vitepress": "^1.5.0"
+  },
+  "dependencies": {
+    "@vercel/speed-insights": "^2.1.1"
   }
 }
