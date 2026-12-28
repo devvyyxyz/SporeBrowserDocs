@@ -6,6 +6,7 @@ tags:
   - code of conduct
 nav: false
 text: Code of Conduct
+icon: Interface/heart
 ---
 # Code of Conduct
 

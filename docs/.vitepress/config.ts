@@ -54,6 +54,7 @@ interface PageMeta {
   order: number
   tags: string[]
   nav: boolean
+  icon?: string
 }
 
 function linkFromPath(relPath: string, route?: string): string {
@@ -92,7 +93,8 @@ function collectPages(): PageMeta[] {
           subcategory: meta.subcategory,
           order: Number(meta.order) ?? 999,
           tags: Array.isArray(meta.tags) ? meta.tags : [],
-          nav: meta.nav === true
+          nav: meta.nav === true,
+          icon: meta.icon
         })
       }
     }
@@ -109,6 +111,12 @@ const nav = pages
   .sort((a, b) => a.order - b.order || a.text.localeCompare(b.text))
   .map(p => ({ text: p.text, link: p.link }))
 
+function sidebarItemText(p: PageMeta): string {
+  if (!p.icon) return p.text
+  const name = p.icon.split('/').pop() || p.icon
+  return `<span class="sidebar-icon icon-${name}" aria-hidden="true"></span>${p.text}`
+}
+
 // Sidebar: group by category; Mods category further split by subcategory.
 function buildSidebar(): any[] {
   const byCategory: Record<string, PageMeta[]> = {}
@@ -117,7 +125,7 @@ function buildSidebar(): any[] {
     byCategory[p.category].push(p)
   }
 
-  const categoryOrder = ['Home', 'Getting Started', 'Reference', 'Mods']
+  const categoryOrder = ['Home', 'Getting Started', 'Reference', 'Mods', 'Community']
   const orderedCats = Object.keys(byCategory).sort(
     (a, b) => (categoryOrder.indexOf(a) ?? 99) - (categoryOrder.indexOf(b) ?? 99)
   )
@@ -145,7 +153,7 @@ function buildSidebar(): any[] {
     } else {
       sidebar.push({
         text: cat,
-        items: catPages.map(p => ({ text: p.text, link: p.link }))
+        items: catPages.map(p => ({ text: sidebarItemText(p), link: p.link }))
       })
     }
   }

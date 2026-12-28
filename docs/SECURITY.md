@@ -6,6 +6,7 @@ tags:
   - security
 nav: false
 text: Security
+icon: Interface/shield-check
 ---
 # Security
 

@@ -6,6 +6,7 @@ tags:
   - license
 nav: false
 text: License
+icon: Files/file-text
 ---
 # License
 

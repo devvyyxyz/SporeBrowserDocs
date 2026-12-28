@@ -6,6 +6,7 @@ tags:
   - accessibility
 nav: false
 text: Accessibility
+icon: Interface/accessibility
 ---
 # Accessibility
 

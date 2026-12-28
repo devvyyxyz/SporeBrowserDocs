@@ -6,6 +6,7 @@ tags:
   - contributing
 nav: false
 text: Contributing
+icon: SocialMedia/github
 ---
 # Contributing
 
