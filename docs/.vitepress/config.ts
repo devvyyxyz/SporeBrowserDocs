@@ -33,13 +33,14 @@ function buildItems(dir: string, base: string): any[] {
   return items
 }
 
-// Nav from top-level folders + root index pages
-const nav: any[] = [{ text: 'Home', link: '/' }]
-for (const e of fs.readdirSync(docsRoot, { withFileTypes: true })) {
-  if (e.isDirectory()) {
-    nav.push({ text: titleCase(e.name), link: `/${e.name}/` })
-  }
-}
+// Nav from specific pages
+const nav: any[] = [
+  { text: 'Home', link: '/' },
+  { text: 'Installation', link: '/installation/' },
+  { text: 'FAQ', link: '/faq/' },
+  { text: 'Downloads', link: '/downloads/' },
+  { text: 'Changelog', link: '/changelog/' }
+]
 
 // Sidebar grouped by top-level folder; root files as one group
 const sidebar: any[] = []
