@@ -2,6 +2,7 @@
 category: Mods
 subcategory: Utility
 order: 0
+route: /mods/utility/sporesettings/
 tags:
   - utility
   - settings

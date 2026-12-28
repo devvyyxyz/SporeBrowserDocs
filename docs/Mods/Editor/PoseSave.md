@@ -2,6 +2,7 @@
 category: Mods
 subcategory: Editor
 order: 4
+route: /mods/editor/posesave/
 tags:
   - editor
 nav: false

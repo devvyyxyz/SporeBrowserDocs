@@ -2,6 +2,7 @@
 category: Mods
 subcategory: Visual
 order: 1
+route: /mods/visual/spore-refined-graphics/
 tags:
   - visual
 nav: false

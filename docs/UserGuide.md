@@ -1,6 +1,7 @@
 ---
 category: Getting Started
 order: 3
+route: /user-guide/
 tags:
   - guide
 nav: false

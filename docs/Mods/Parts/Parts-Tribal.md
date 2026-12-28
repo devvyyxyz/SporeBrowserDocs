@@ -2,6 +2,7 @@
 category: Mods
 subcategory: Parts
 order: 2
+route: /mods/parts/parts-tribal/
 tags:
   - parts
   - tribal

@@ -35,7 +35,10 @@ function parseYamlBlock(block: string): Record<string, any> {
     if (m) {
       currentKey = m[1]
       const val = m[2].trim()
-      result[currentKey] = val === '' ? [] : val.replace(/^["']|["']$/g, '')
+      if (val === 'true') result[currentKey] = true
+      else if (val === 'false') result[currentKey] = false
+      else if (val === '') result[currentKey] = []
+      else result[currentKey] = val.replace(/^["']|["']$/g, '')
     }
   }
   return result
@@ -44,6 +47,7 @@ function parseYamlBlock(block: string): Record<string, any> {
 interface PageMeta {
   file: string
   link: string
+  route?: string
   text: string
   category: string
   subcategory?: string
@@ -52,16 +56,19 @@ interface PageMeta {
   nav: boolean
 }
 
-function linkFromPath(relPath: string): string {
+function linkFromPath(relPath: string, route?: string): string {
+  if (route) return route
   if (relPath.toLowerCase() === 'index.md') return '/'
-  const parts = relPath.replace(/\.md$/, '').split(path.sep)
-  if (parts.length > 1 && parts[parts.length - 1].toLowerCase() === parts[parts.length - 2].toLowerCase()) {
+  const parts = relPath
+    .replace(/\.md$/, '')
+    .split(path.sep)
+    .filter(Boolean)
+    .map(p => p.replace(/ /g, '-'))
+  if (parts.length > 1 && parts[parts.length - 1] === parts[parts.length - 2]) {
     parts.pop()
   }
-  const last = parts.pop()
-  parts.push(last.toLowerCase().replace(/ /g, '-'))
   let link = '/' + parts.join('/')
-  if (parts.length === 1 && relPath.endsWith('.md') && link !== '/') link += '/'
+  if (link !== '/') link += '/'
   return link
 }
 
@@ -73,12 +80,13 @@ function collectPages(): PageMeta[] {
       const full = path.join(dir, e.name)
       if (e.isDirectory()) {
         walk(full, `${base}/${e.name}`)
-      } else if (e.name.endsWith('.md') && e.name.toLowerCase() !== 'index.md') {
+      } else if (e.name.endsWith('.md')) {
         const meta = readFrontmatter(full)
-        const link = base === '' ? linkFromPath(e.name) : linkFromPath(`${base}/${e.name}`)
+        const link = linkFromPath(base === '' ? e.name : `${base}/${e.name}`, meta.route)
         pages.push({
           file: e.name,
           link,
+          route: meta.route,
           text: meta.text || titleCase(e.name),
           category: meta.category || 'Uncategorized',
           subcategory: meta.subcategory,

@@ -1,6 +1,7 @@
 ---
 category: Mods
 order: 0
+route: /mods/
 tags:
   - mods
 nav: false

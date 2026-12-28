@@ -1,6 +1,7 @@
 ---
 category: Reference
 order: 4
+route: /gallery/
 tags:
   - gallery
 nav: false

@@ -2,6 +2,7 @@
 category: Mods
 subcategory: Editor
 order: 0
+route: /mods/editor/cleansnap/
 tags:
   - editor
   - snapping

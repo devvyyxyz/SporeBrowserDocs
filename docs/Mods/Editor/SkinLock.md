@@ -2,6 +2,7 @@
 category: Mods
 subcategory: Editor
 order: 5
+route: /mods/editor/skinlock/
 tags:
   - editor
 nav: false

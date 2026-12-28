@@ -1,6 +1,7 @@
 ---
 category: Getting Started
-order: 1
+order: 0
+route: /installation/
 tags:
   - install
   - setup

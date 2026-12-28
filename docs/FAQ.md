@@ -1,6 +1,7 @@
 ---
 category: Reference
-order: 0
+order: 1
+route: /faq/
 tags:
   - faq
 nav: true

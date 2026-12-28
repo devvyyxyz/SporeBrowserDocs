@@ -2,6 +2,7 @@
 category: Mods
 subcategory: Editor
 order: 2
+route: /mods/editor/infinitescale/
 tags:
   - editor
   - scale

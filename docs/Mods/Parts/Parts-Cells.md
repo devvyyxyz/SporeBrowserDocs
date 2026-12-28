@@ -2,6 +2,7 @@
 category: Mods
 subcategory: Parts
 order: 0
+route: /mods/parts/parts-cells/
 tags:
   - parts
   - cells

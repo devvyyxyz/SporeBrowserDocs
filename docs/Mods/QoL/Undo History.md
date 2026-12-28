@@ -2,6 +2,7 @@
 category: Mods
 subcategory: QoL
 order: 1
+route: /mods/qol/undo-history/
 tags:
   - qol
 nav: false

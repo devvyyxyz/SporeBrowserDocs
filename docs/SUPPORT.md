@@ -1,9 +1,11 @@
 ---
 category: Community
 order: 14
+route: /SUPPORT/
 tags:
   - support
 nav: false
+text: Support
 ---
 # Support
 

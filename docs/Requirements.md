@@ -1,6 +1,7 @@
 ---
 category: Getting Started
 order: 2
+route: /requirements/
 tags:
   - requirements
 nav: false

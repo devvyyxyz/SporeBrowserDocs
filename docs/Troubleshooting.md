@@ -1,6 +1,7 @@
 ---
 category: Reference
 order: 1
+route: /troubleshooting/
 tags:
   - troubleshoot
 nav: false

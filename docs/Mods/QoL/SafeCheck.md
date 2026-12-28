@@ -2,6 +2,7 @@
 category: Mods
 subcategory: QoL
 order: 0
+route: /mods/qol/safecheck/
 tags:
   - qol
 nav: false

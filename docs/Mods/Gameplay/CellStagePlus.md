@@ -2,6 +2,7 @@
 category: Mods
 subcategory: Gameplay
 order: 0
+route: /mods/gameplay/cellstageplus/
 tags:
   - gameplay
   - cell

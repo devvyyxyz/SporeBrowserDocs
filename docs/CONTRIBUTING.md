@@ -1,9 +1,11 @@
 ---
 category: Community
 order: 11
+route: /CONTRIBUTING/
 tags:
   - contributing
 nav: false
+text: Contributing
 ---
 # Contributing
 

@@ -1,6 +1,7 @@
 ---
 category: Reference
 order: 3
+route: /changelog/
 tags:
   - changelog
 nav: true

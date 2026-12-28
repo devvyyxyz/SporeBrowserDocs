@@ -1,9 +1,11 @@
 ---
 category: Community
 order: 15
+route: /ACCESSIBILITY/
 tags:
   - accessibility
 nav: false
+text: Accessibility
 ---
 # Accessibility
 

@@ -1,9 +1,11 @@
 ---
 category: Community
 order: 10
+route: /LICENSE/
 tags:
   - license
 nav: false
+text: License
 ---
 # License
 

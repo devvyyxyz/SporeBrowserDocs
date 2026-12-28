@@ -2,6 +2,7 @@
 category: Mods
 subcategory: Gameplay
 order: 1
+route: /mods/gameplay/creaturestageplus/
 tags:
   - gameplay
   - creature

@@ -1,6 +1,7 @@
 ---
 category: Reference
 order: 2
+route: /downloads/
 tags:
   - download
 nav: true

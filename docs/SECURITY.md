@@ -1,9 +1,11 @@
 ---
 category: Community
 order: 13
+route: /SECURITY/
 tags:
   - security
 nav: false
+text: Security
 ---
 # Security
 

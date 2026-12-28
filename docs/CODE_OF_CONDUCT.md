@@ -1,9 +1,11 @@
 ---
 category: Community
 order: 12
+route: /CODE_OF_CONDUCT/
 tags:
   - code of conduct
 nav: false
+text: Code of Conduct
 ---
 # Code of Conduct
 

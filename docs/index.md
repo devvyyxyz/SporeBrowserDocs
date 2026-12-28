@@ -2,6 +2,8 @@
 layout: home
 category: Home
 order: 0
+route: /
+text: Home
 tags:
   - home
 nav: true

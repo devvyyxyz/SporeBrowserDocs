@@ -2,6 +2,7 @@
 category: Mods
 subcategory: Parts
 order: 1
+route: /mods/parts/parts-grox/
 tags:
   - parts
   - grox

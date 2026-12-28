@@ -2,6 +2,7 @@
 category: Mods
 subcategory: Visual
 order: 0
+route: /mods/visual/hdtextures/
 tags:
   - visual
 nav: false

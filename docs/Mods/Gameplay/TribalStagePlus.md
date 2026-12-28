@@ -2,6 +2,7 @@
 category: Mods
 subcategory: Gameplay
 order: 2
+route: /mods/gameplay/tribalstageplus/
 tags:
   - gameplay
   - tribal

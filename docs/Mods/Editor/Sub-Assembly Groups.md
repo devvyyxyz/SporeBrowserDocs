@@ -2,6 +2,7 @@
 category: Mods
 subcategory: Editor
 order: 6
+route: /mods/editor/sub-assembly-groups/
 tags:
   - editor
 nav: false
