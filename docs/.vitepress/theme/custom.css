@@ -199,31 +199,74 @@ h1 .sidebar-icon {
 
 .category-listing h2 {
   font-size: 1.1rem;
-  margin: 1.25rem 0 0.5rem;
+  margin: 1.25rem 0 0.75rem;
 }
 
-.category-listing > ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.category-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
 }
 
-.category-listing li a {
+.category-card {
   display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.category-card:hover {
+  border-color: var(--vp-c-brand-1);
+  transform: translateY(-1px);
+}
+
+.category-card:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+.category-card-icon {
+  flex: none;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.25rem 0;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+
+.category-card-icon .sidebar-icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 0;
+}
+
+.category-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.category-card-title {
+  font-weight: 600;
+  line-height: 1.3;
   text-decoration: none;
 }
 
-.category-listing .sidebar-icon {
-  width: 16px;
-  height: 16px;
-  margin-right: 0;
-  flex: none;
-}
-
-.category-listing-count {
-  opacity: 0.6;
-  font-size: 0.9em;
+.category-card-desc {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--vp-c-text-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-decoration: none;
 }

@@ -1,5 +1,5 @@
 ---
-order: 11
+order: 10
 route: /community/contributing/
 tags:
   - contributing

@@ -48,6 +48,54 @@ function parseYamlBlock(block: string): Record<string, any> {
   return result
 }
 
+function cleanDescription(value: string): string {
+  return value
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`[\]]/g, '')
+    .trim()
+}
+
+function extractDescription(content: string): string | undefined {
+  const body = content.replace(/^---\n[\s\S]*?\n---\n/, '')
+  const lines = body.split('\n')
+  let i = 0
+  while (i < lines.length && !lines[i].trim()) i++
+  if (i < lines.length && /^#{1,6}\s/.test(lines[i].trim())) i++
+
+  let fallback: string | undefined
+  for (; i < lines.length; i++) {
+    const line = lines[i].trim()
+    if (!line) continue
+    if (/^(#{1,6}\s|```|---)/.test(line)) continue
+    if (/^\||^> /.test(line)) continue
+    if (/^[-*+] /.test(line)) {
+      fallback ??= line.replace(/^[-*+] /, '')
+      continue
+    }
+    let paragraph = line
+    let j = i + 1
+    while (j < lines.length) {
+      const next = lines[j].trim()
+      if (!next || next.startsWith('#') || next.startsWith('```') || next.startsWith('---')) break
+      paragraph += ` ${next}`
+      j++
+    }
+    const clean = cleanDescription(paragraph)
+    if (clean) return clean.slice(0, 160)
+  }
+  return fallback ? cleanDescription(fallback).slice(0, 160) : undefined
+}
+
+function readPage(filePath: string): { meta: Record<string, any>; description?: string } {
+  const meta = readFrontmatter(filePath)
+  const content = fs.readFileSync(filePath, 'utf-8')
+  return {
+    meta,
+    description: extractDescription(content)
+  }
+}
+
 interface PageMeta {
   link: string
   title: string
@@ -55,6 +103,7 @@ interface PageMeta {
   icon?: string
   nav: boolean
   isIndex: boolean
+  description?: string
 }
 
 interface CategoryNode {
@@ -116,14 +165,15 @@ function readCategory(dir: string, relDir: string): CategoryNode {
       }
       children.push(readCategory(full, relDir ? `${relDir}/${entry.name}` : entry.name))
     } else if (entry.name.endsWith('.md') && entry.name !== 'index.md') {
-      const meta = readFrontmatter(full)
+      const { meta, description } = readPage(full)
       pages.push({
         link: normalizeRoute(meta.route || deriveLink(`${relDir}/${entry.name}`)),
         title: meta.text || titleCase(entry.name.replace(/\.md$/, '')),
         order: Number(meta.order) ?? 999,
         icon: meta.icon,
         nav: meta.nav === true,
-        isIndex: false
+        isIndex: false,
+        description
       })
     }
   }
@@ -182,7 +232,8 @@ function itemText(text: string, icon?: string): string {
 }
 
 function pageItem(p: PageMeta) {
-  return { text: itemText(p.title, p.icon), link: p.link }
+  const link = p.isIndex ? p.link : p.link.replace(/\/$/, '')
+  return { text: itemText(p.title, p.icon), link }
 }
 
 function categoryItems(node: CategoryNode): any[] {
@@ -222,9 +273,27 @@ function iconSpan(icon?: string): string {
   return `<span class="sidebar-icon icon-${name}" aria-hidden="true"></span>`
 }
 
-function listingLink(title: string, icon: string | undefined, link: string, count?: number): string {
-  const countSuffix = count !== undefined ? ` <span class="category-listing-count">(${count})</span>` : ''
-  return `<a href="${link}">${iconSpan(icon)}${title}${countSuffix}</a>`
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
+function card(
+  title: string,
+  icon: string | undefined,
+  link: string,
+  description?: string
+): string {
+  return `<a class="category-card" href="${link}">
+  <span class="category-card-icon">${iconSpan(icon)}</span>
+  <span class="category-card-body">
+    <span class="category-card-title">${escapeHtml(title)}</span>
+    ${description ? `<span class="category-card-desc">${escapeHtml(description)}</span>` : ''}
+  </span>
+</a>`
 }
 
 function descendantPages(node: CategoryNode, out: PageMeta[] = []): PageMeta[] {
@@ -233,33 +302,16 @@ function descendantPages(node: CategoryNode, out: PageMeta[] = []): PageMeta[] {
   return out
 }
 
-function descendantCategories(node: CategoryNode, out: CategoryNode[] = []): CategoryNode[] {
-  node.children.forEach(child => {
-    out.push(child)
-    descendantCategories(child, out)
-  })
-  return out
-}
-
 function renderListing(node: CategoryNode): string {
   const sections: string[] = ['<div class="category-listing">']
-  const children = descendantCategories(node)
-  if (children.length) {
-    sections.push('<h2>Categories</h2>')
-    sections.push('<ul>')
-    for (const child of children) {
-      sections.push(`<li>${listingLink(child.title, child.icon, child.link, descendantPages(child).length)}</li>`)
-    }
-    sections.push('</ul>')
-  }
   const pages = descendantPages(node)
   if (pages.length) {
     sections.push('<h2>Pages</h2>')
-    sections.push('<ul>')
+    sections.push('<div class="category-cards">')
     for (const p of pages) {
-      sections.push(`<li>${listingLink(p.title, p.icon, p.link)}</li>`)
+      sections.push(card(p.title, p.icon, p.link, p.description))
     }
-    sections.push('</ul>')
+    sections.push('</div>')
   }
   sections.push('</div>')
   return sections.join('\n')
@@ -272,7 +324,32 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
   head: [['link', { rel: 'icon', href: '/assets/icons/favicon.ico' }]],
+  vite: {
+    plugins: [
+      {
+        name: 'category-cards',
+        enforce: 'pre',
+transform(code, id) {
+        const file = id.split('?')[0]
+        if (!file.endsWith('.md')) return
+        const rel = path.relative(docsRoot, file).replace(/\\/g, '/')
+        if (rel === 'index.md' || !rel.endsWith('/index.md')) return
+        const node = nodeByDir.get(rel.slice(0, -'/index.md'.length))
+        if (!node || code.includes('class="category-listing"')) return
+        const listing = renderListing(node)
+        const fmMatch = code.match(/^---\n[\s\S]*?\n---\n/)
+        const fm = fmMatch ? fmMatch[0] : ''
+        const body = fm ? code.slice(fm.length) : code
+        const modifiedBody = body.replace(/^(\s*#\s+.+?)(\n|$)/, `$1\n\n${listing}\n`)
+        return { code: fm + modifiedBody }
+      }
+      }
+    ]
+  },
   transformPageData(pageData) {
+    if (pageData.relativePath === 'index.md' || pageData.relativePath?.endsWith('/index.md')) {
+      pageData.frontmatter = { ...(pageData.frontmatter || {}), prev: false, next: false }
+    }
     if (!pageData.title) {
       const m = pageData.content?.match(/^#\s+(.+)$/m)
       if (m) pageData.title = m[1].trim()
@@ -291,9 +368,6 @@ export default defineConfig({
     }
   },
   transformHtml(code, _id, ctx) {
-    const rel = (ctx.pageData.relativePath || '').replace(/^\/+/, '')
-    const dir = rel.endsWith('/index.md') ? rel.slice(0, -'/index.md'.length) : ''
-    const node = dir ? nodeByDir.get(dir) : undefined
     const frontmatter = ctx.pageData.frontmatter || {}
     const icon = frontmatter.icon as string | undefined
     const fallbackTitle = frontmatter.text || ctx.pageData.title || titleCase(ctx.pageData.relativePath?.split('/').pop() || '')
@@ -304,7 +378,7 @@ export default defineConfig({
     if (h1Match) {
       const h1 = h1Match[0]
       const openTag = h1.match(/<h1[^>]*>/)![0]
-      const replacement = openTag + iconSpan(icon) + h1.slice(openTag.length) + (node ? renderListing(node) : '')
+      const replacement = openTag + iconSpan(icon) + h1.slice(openTag.length)
       return code.slice(0, marker + h1Match.index!) + replacement + code.slice(marker + h1Match.index! + h1.length)
     }
     const divMatch = afterMarker.match(/><div>/)
@@ -312,8 +386,7 @@ export default defineConfig({
     const insertAt = marker + divMatch.index! + divMatch[0].length
     const id = slugify(fallbackTitle)
     const h1 = `<h1 id="${id}" tabindex="-1">${iconSpan(icon)}${fallbackTitle} <a class="header-anchor" href="#${id}" aria-label="Permalink">​</a></h1>`
-    const listing = node ? renderListing(node) : ''
-    const withH1 = code.slice(0, insertAt) + h1 + listing + code.slice(insertAt)
+    const withH1 = code.slice(0, insertAt) + h1 + code.slice(insertAt)
     return withH1.replace(/<title>[^<]*<\/title>/, `<title>${fallbackTitle} | Mycelium Docs</title>`)
   },
   themeConfig: {

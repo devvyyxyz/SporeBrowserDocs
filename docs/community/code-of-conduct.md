@@ -1,5 +1,5 @@
 ---
-order: 12
+order: 11
 route: /community/code-of-conduct/
 tags:
   - code of conduct

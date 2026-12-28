@@ -1,5 +1,5 @@
 ---
-order: 10
+order: 15
 route: /community/license/
 tags:
   - license
