@@ -1,7 +1,7 @@
 ---
 layout: home
 hero:
-  name: devvyyxyz Spore Mods
+  name: Mycelium Docs
   text: "Spore: Galactic Adventures mod collection"
   tagline: Parts, gameplay tweaks, and settings for Spore.
   actions:
@@ -13,7 +13,7 @@ hero:
       link: /Mods
 ---
 
-# devvyyxyz Spore Mods
+# Mycelium Docs
 
 A collection of mods for Spore: Galactic Adventures, with settings you can change from the pause menu.
 
